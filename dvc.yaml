@@ -1,0 +1,35 @@
+stages:
+  data_ingest:
+    cmd: python src/data/ingest.py
+    deps:
+      - src/data/ingest.py
+    outs:
+      - data/raw/articles.json
+      - data/raw/images/
+
+  data_clean:
+    cmd: python src/data/clean.py
+    deps:
+      - src/data/clean.py
+      - data/raw/articles.json
+    outs:
+      - data/processed/cleaned_data.csv
+
+  train:
+    cmd: python src/models/train.py
+    deps:
+      - src/models/train.py
+      - data/processed/cleaned_data.csv
+    outs:
+      - models/baseline_model.pkl
+    metrics:
+      - metrics/train_metrics.json
+
+  evaluate:
+    cmd: python src/models/evaluate.py
+    deps:
+      - src/models/evaluate.py
+      - models/baseline_model.pkl
+      - data/processed/cleaned_data.csv
+    metrics:
+      - metrics/eval_metrics.json

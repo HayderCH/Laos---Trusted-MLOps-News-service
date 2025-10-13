@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trusted-news-service"
+version = "0.1.0"
+description = "Multimodal news intelligence platform"
+authors = [{name = "Your Name", email = "your.email@example.com"}]
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.30.0",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "fastapi>=0.100.0",
+    "uvicorn",
+    "dvc>=3.0.0",
+    "mlflow>=2.5.0",
+    "pytest",
+    "ruff",
+    "black",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.black]
+line-length = 88
+target-version = ['py39']
+
+[tool.pytest.ini_options]
+testpaths = ["src/tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
