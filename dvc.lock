@@ -5,20 +5,20 @@ stages:
     deps:
     - path: src/data/ingestion.py
       hash: md5
-      md5: 889ccc3ee6bd151d70409357f426f2fd
-      size: 3191
+      md5: cc118e376197dec35b69b5e6e4e17d4a
+      size: 3479
     outs:
     - path: data/raw/articles.json
       hash: md5
-      md5: 49ac1e0ec1ed91ba56e2931965da3475
-      size: 757474
+      md5: de09bdf55f14bc5209941b3522465008
+      size: 769738
   data_clean:
     cmd: python src/data/clean.py
     deps:
     - path: data/raw/articles.json
       hash: md5
-      md5: 49ac1e0ec1ed91ba56e2931965da3475
-      size: 757474
+      md5: de09bdf55f14bc5209941b3522465008
+      size: 769738
     - path: src/data/clean.py
       hash: md5
       md5: 7718776e5295f1149ad36996cf7b5521
@@ -26,5 +26,45 @@ stages:
     outs:
     - path: data/processed/cleaned_data.json
       hash: md5
-      md5: 604d31239fa69fa9162ae5b654e76980
-      size: 755375
+      md5: 6ffc59239bcfa0cce2e6bec875f1b93d
+      size: 753610
+  train:
+    cmd: python src/models/train.py
+    deps:
+    - path: data/processed/cleaned_data.json
+      hash: md5
+      md5: 6ffc59239bcfa0cce2e6bec875f1b93d
+      size: 753610
+    - path: src/models/train.py
+      hash: md5
+      md5: 9287d140549808e33699c94279a92d3c
+      size: 6122
+    outs:
+    - path: metrics/train_metrics.json
+      hash: md5
+      md5: 51cfd1a78a2645e24bd77ec6744b0fe2
+      size: 136
+    - path: models/baseline_model.pkl
+      hash: md5
+      md5: 4dfce5b05a579be08fe03d2220b2c8af
+      size: 267879362
+  evaluate:
+    cmd: python src/models/evaluate.py
+    deps:
+    - path: data/processed/cleaned_data.json
+      hash: md5
+      md5: 6ffc59239bcfa0cce2e6bec875f1b93d
+      size: 753610
+    - path: models/baseline_model.pkl
+      hash: md5
+      md5: 4dfce5b05a579be08fe03d2220b2c8af
+      size: 267879362
+    - path: src/models/evaluate.py
+      hash: md5
+      md5: 05708dc2fd93fa590c7754a7e6f64e0f
+      size: 3757
+    outs:
+    - path: metrics/eval_metrics.json
+      hash: md5
+      md5: 1c9cd8335ada96fced75c4613489151d
+      size: 136
