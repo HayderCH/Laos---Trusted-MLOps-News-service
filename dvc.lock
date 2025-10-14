@@ -68,3 +68,23 @@ stages:
       hash: md5
       md5: f037d345ec4a6b10540703d9efb3a7f1
       size: 140
+  active_learning:
+    cmd: python src/active_learning/run_active_learning.py
+    deps:
+    - path: models/baseline_model.pkl
+      hash: md5
+      md5: 48e7778c1e9628ff1908626f5a70dc82
+      size: 9485
+    - path: src/active_learning/run_active_learning.py
+      hash: md5
+      md5: a775fd6a4311eb658047d78d34f5e7b3
+      size: 2066
+    - path: src/active_learning/uncertainty_sampling.py
+      hash: md5
+      md5: 972d234d8f7e634bfd5d3271f9428934
+      size: 3539
+    outs:
+    - path: active_learning_results/uncertain_samples.json
+      hash: md5
+      md5: de79e4af105219dda585b95f947c7f52
+      size: 4285

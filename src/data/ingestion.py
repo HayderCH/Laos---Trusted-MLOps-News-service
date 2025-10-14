@@ -20,6 +20,12 @@ RSS_FEEDS = [
     "http://rss.cnn.com/rss/edition.rss",
     "http://feeds.foxnews.com/foxnews/latest",
     "https://feeds.npr.org/1001/rss.xml",
+    "https://www.huffpost.com/section/front-page/feed",
+    "https://feeds.factcheck.org/FactCheck",
+    "https://www.theguardian.com/world/rss",
+    "https://feeds.washingtonpost.com/rss/world",
+    "https://www.aljazeera.com/xml/rss/all.xml",
+    "https://www.politifact.com/rss/all/",
 ]
 OUTPUT_DIR = "data/raw"
 os.makedirs(OUTPUT_DIR, exist_ok=True)

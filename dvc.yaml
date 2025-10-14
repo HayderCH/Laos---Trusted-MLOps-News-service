@@ -18,7 +18,7 @@ stages:
     cmd: python src/models/train.py
     deps:
       - src/models/train.py
-      - data/processed/cleaned_data.csv
+      - data/processed/cleaned_data.json
     outs:
       - models/baseline_model.pkl
     metrics:
@@ -29,6 +29,15 @@ stages:
     deps:
       - src/models/evaluate.py
       - models/baseline_model.pkl
-      - data/processed/cleaned_data.csv
+      - data/processed/cleaned_data.json
     metrics:
       - metrics/eval_metrics.json
+
+  active_learning:
+    cmd: python src/active_learning/run_active_learning.py
+    deps:
+      - src/active_learning/run_active_learning.py
+      - src/active_learning/uncertainty_sampling.py
+      - models/baseline_model.pkl
+    outs:
+      - active_learning_results/uncertain_samples.json
