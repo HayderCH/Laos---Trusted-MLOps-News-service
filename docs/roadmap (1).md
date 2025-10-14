@@ -55,6 +55,7 @@ Top‑level architecture (components)
 - Security: pip-audit / bandit (Python security scans), container image scanning (trivy), signed artifacts (cosign for model signatures).
 
 Data Acquisition Plan
+
 - **Sources**: Use free/public APIs like NewsAPI (newsapi.org) for structured news data, or RSS feeds from reputable sources (BBC, Reuters, AP News) to avoid scraping issues. For images, download from article URLs if available.
 - **Legal/Ethical Considerations**: Stick to public data; respect robots.txt and terms of service; avoid copyrighted content; use for research purposes only.
 - **Volume**: Start with ~1-5k articles (balanced across categories like politics, sports, tech) to keep dataset manageable.
