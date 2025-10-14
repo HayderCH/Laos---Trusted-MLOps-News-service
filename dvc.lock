@@ -1,0 +1,30 @@
+schema: '2.0'
+stages:
+  data_ingest:
+    cmd: python src/data/ingestion.py
+    deps:
+    - path: src/data/ingestion.py
+      hash: md5
+      md5: 0718ceb7d92441b4fdbc59e6389c6ca4
+      size: 2225
+    outs:
+    - path: data/raw/articles.json
+      hash: md5
+      md5: 8f1232157b20cc7ed53ad39310bb54cf
+      size: 65426
+  data_clean:
+    cmd: python src/data/clean.py
+    deps:
+    - path: data/raw/articles.json
+      hash: md5
+      md5: 8f1232157b20cc7ed53ad39310bb54cf
+      size: 65426
+    - path: src/data/clean.py
+      hash: md5
+      md5: 7718776e5295f1149ad36996cf7b5521
+      size: 3065
+    outs:
+    - path: data/processed/cleaned_data.json
+      hash: md5
+      md5: 24dc766cc231309992df71633f00b5a7
+      size: 65423

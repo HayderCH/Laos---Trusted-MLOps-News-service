@@ -1,11 +1,10 @@
 stages:
   data_ingest:
-    cmd: python src/data/ingest.py
+    cmd: python src/data/ingestion.py
     deps:
-      - src/data/ingest.py
+      - src/data/ingestion.py
     outs:
       - data/raw/articles.json
-      - data/raw/images/
 
   data_clean:
     cmd: python src/data/clean.py
@@ -13,7 +12,7 @@ stages:
       - src/data/clean.py
       - data/raw/articles.json
     outs:
-      - data/processed/cleaned_data.csv
+      - data/processed/cleaned_data.json
 
   train:
     cmd: python src/models/train.py
