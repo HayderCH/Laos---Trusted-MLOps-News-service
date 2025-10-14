@@ -5,20 +5,20 @@ stages:
     deps:
     - path: src/data/ingestion.py
       hash: md5
-      md5: 0718ceb7d92441b4fdbc59e6389c6ca4
-      size: 2225
+      md5: 889ccc3ee6bd151d70409357f426f2fd
+      size: 3191
     outs:
     - path: data/raw/articles.json
       hash: md5
-      md5: 8f1232157b20cc7ed53ad39310bb54cf
-      size: 65426
+      md5: 49ac1e0ec1ed91ba56e2931965da3475
+      size: 757474
   data_clean:
     cmd: python src/data/clean.py
     deps:
     - path: data/raw/articles.json
       hash: md5
-      md5: 8f1232157b20cc7ed53ad39310bb54cf
-      size: 65426
+      md5: 49ac1e0ec1ed91ba56e2931965da3475
+      size: 757474
     - path: src/data/clean.py
       hash: md5
       md5: 7718776e5295f1149ad36996cf7b5521
@@ -26,5 +26,5 @@ stages:
     outs:
     - path: data/processed/cleaned_data.json
       hash: md5
-      md5: 24dc766cc231309992df71633f00b5a7
-      size: 65423
+      md5: 604d31239fa69fa9162ae5b654e76980
+      size: 755375
