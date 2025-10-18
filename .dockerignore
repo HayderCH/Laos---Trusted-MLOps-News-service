@@ -72,6 +72,16 @@ docs/
 # CI/CD
 .github/
 
+# Development scripts
+run_services.bat
+run_services.sh
+test_setup.py
+
+# Docker files (avoid recursion)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
 # Temporary files
 *.tmp
 *.temp

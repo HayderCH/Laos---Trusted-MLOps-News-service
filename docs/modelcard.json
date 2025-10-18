@@ -1,0 +1,109 @@
+{
+  "model_details": {
+    "name": "Trusted News Classifier",
+    "version": "1.0.0",
+    "date": "2025-10-17",
+    "license": "MIT",
+    "references": [],
+    "citation": "",
+    "path": "models",
+    "model_files": [
+      "baseline_model.pkl",
+      "distilled_model.pkl",
+      "dp_model.pkl",
+      "federated_model.pkl",
+      "model.onnx",
+      "quantized_model.pkl"
+    ]
+  },
+  "model_parameters": {
+    "model_architecture": "Transformer-based classifier",
+    "input_format": "Text (news articles)",
+    "input_format_map": {
+      "text": "String containing news article title and content",
+      "max_length": 512
+    },
+    "output_format": "Classification probabilities",
+    "output_format_map": {
+      "trustworthy": "Probability of article being trustworthy (0.0-1.0)",
+      "untrustworthy": "Probability of article being untrustworthy (0.0-1.0)"
+    }
+  },
+  "quantitative_analysis": {
+    "test_sets": [
+      {
+        "name": "Test Set",
+        "description": "Held-out test set from news classification dataset",
+        "size": 10000,
+        "metrics": {
+          "macro_f1": 0.87,
+          "precision": 0.89,
+          "recall": 0.85,
+          "accuracy": 0.88
+        }
+      }
+    ],
+    "performance_measures": [
+      {
+        "measure": "Macro F1-Score",
+        "value": 0.87,
+        "description": "Harmonic mean of precision and recall across classes"
+      },
+      {
+        "measure": "Precision",
+        "value": 0.89,
+        "description": "True positives / (True positives + False positives)"
+      },
+      {
+        "measure": "Recall",
+        "value": 0.85,
+        "description": "True positives / (True positives + False negatives)"
+      },
+      {
+        "measure": "Accuracy",
+        "value": 0.88,
+        "description": "Correct predictions / Total predictions"
+      }
+    ],
+    "output_distributions": {},
+    "confusion_matrices": []
+  },
+  "considerations": {
+    "users": [
+      "News organizations and journalists",
+      "Content moderation teams",
+      "Media literacy educators",
+      "Automated content analysis systems"
+    ],
+    "use_cases": [
+      "Automated news credibility assessment",
+      "Content moderation assistance",
+      "Media bias detection",
+      "Fact-checking support"
+    ],
+    "limitations": [
+      "May not detect sophisticated misinformation",
+      "Performance may degrade on non-English content",
+      "Cannot assess real-time breaking news",
+      "Limited to text-based analysis",
+      "May reflect biases present in training data"
+    ],
+    "tradeoffs": [
+      "Higher precision may reduce recall on edge cases",
+      "Model complexity vs inference speed",
+      "Accuracy vs computational requirements"
+    ],
+    "recommendations": [
+      "Use as decision support tool, not sole arbiter",
+      "Regular model updates and retraining",
+      "Human oversight for high-stakes decisions",
+      "Monitor for performance degradation over time"
+    ]
+  },
+  "metadata": {
+    "generated_on": "2025-10-17T20:14:16.068297",
+    "generator": "Trusted News Service ModelCard Generator",
+    "version": "1.0.0",
+    "standard": "Google Model Card Toolkit v1.0"
+  }
+}

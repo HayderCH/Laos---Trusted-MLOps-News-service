@@ -1,0 +1,63 @@
+# Multi-stage build to reduce final image size and memory usage
+FROM python:3.11-slim as builder
+
+# Set working directory
+WORKDIR /app
+
+# Install build dependencies in a separate stage
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements for wheel building
+COPY requirements-docker.txt ./requirements.txt
+
+# Install torch first (it's the largest and most problematic)
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+# Build wheels for remaining Python packages
+RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt --no-deps
+
+# Final stage - production image
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install only runtime dependencies (no build tools needed)
+RUN apt-get update && apt-get install -y \
+    libgomp1 \
+    libgthread-2.0-0 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy pre-built wheels from builder stage
+COPY --from=builder /wheels /wheels
+
+# Copy requirements file for installation
+COPY requirements-docker.txt ./requirements.txt
+
+# Install torch first (from PyTorch's optimized wheels)
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+# Install remaining packages from wheels
+RUN pip install --no-cache-dir --no-index --find-links=/wheels -r requirements.txt --no-deps && \
+    rm -rf /wheels
+
+# Copy source code
+COPY src/ ./src/
+
+# Create non-root user for security
+RUN useradd --create-home --shell /bin/bash app \
+    && chown -R app:app /app
+USER app
+
+# Expose port
+EXPOSE 8000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+    CMD python -c "import requests; requests.get('http://localhost:8000/health')" || exit 1
+
+# Run the application
+CMD ["uvicorn", "src.serving.app:app", "--host", "0.0.0.0", "--port", "8000"]

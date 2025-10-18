@@ -23,11 +23,7 @@ def calculate_uncertainty(probs: torch.Tensor) -> torch.Tensor:
 
 
 def select_uncertain_samples(
-    clip_model,
-    classifier,
-    processor,
-    texts: List[str],
-    n_samples: int = 10
+    clip_model, classifier, processor, texts: List[str], n_samples: int = 10
 ) -> Tuple[List[str], List[float]]:
     """
     Select most uncertain samples for labeling.
@@ -50,7 +46,7 @@ def select_uncertain_samples(
     # Process in batches to avoid memory issues
     batch_size = 32
     for i in range(0, len(texts), batch_size):
-        batch_texts = texts[i:i + batch_size]
+        batch_texts = texts[i : i + batch_size]
 
         # Process text
         inputs = processor(
@@ -58,7 +54,7 @@ def select_uncertain_samples(
             return_tensors="pt",
             padding="max_length",
             truncation=True,
-            max_length=77
+            max_length=77,
         )
 
         input_ids = inputs["input_ids"].to(device)
@@ -66,8 +62,7 @@ def select_uncertain_samples(
 
         with torch.no_grad():
             # Get CLIP text features
-            text_features = clip_model.get_text_features(
-                input_ids, attention_mask)
+            text_features = clip_model.get_text_features(input_ids, attention_mask)
 
             # Get classifier predictions
             logits = classifier(text_features)

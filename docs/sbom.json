@@ -1,0 +1,576 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4",
+  "serialNumber": "urn:uuid:5bd408b0-365a-479b-85ab-ccb754eee348",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2025-10-17T20:14:16.201694",
+    "tools": [
+      {
+        "vendor": "Trusted News Service",
+        "name": "SBOM Generator",
+        "version": "1.0.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "Trusted News Service",
+      "version": "1.0.0",
+      "description": "Production-grade news intelligence platform with trust analysis"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "transformers",
+      "version": "4.57.0",
+      "purl": "pkg:pypi/transformers@4.30.0",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "datasets",
+      "version": "4.0.0",
+      "purl": "pkg:pypi/datasets@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "accelerate",
+      "version": "1.10.1",
+      "purl": "pkg:pypi/accelerate@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "torch",
+      "version": "2.8.0+cu126",
+      "purl": "pkg:pypi/torch@2.0.0",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "torchvision",
+      "version": "0.23.0+cu126",
+      "purl": "pkg:pypi/torchvision@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pillow",
+      "version": "11.0.0",
+      "purl": "pkg:pypi/pillow@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pandas",
+      "version": "2.3.3",
+      "purl": "pkg:pypi/pandas@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.0.2",
+      "purl": "pkg:pypi/numpy@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "scikit-learn",
+      "version": "latest",
+      "purl": "pkg:pypi/scikit-learn@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psycopg2-binary",
+      "version": "latest",
+      "purl": "pkg:pypi/psycopg2-binary@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.32.5",
+      "purl": "pkg:pypi/requests@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "beautifulsoup4",
+      "version": "4.14.2",
+      "purl": "pkg:pypi/beautifulsoup4@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "feedparser",
+      "version": "6.0.12",
+      "purl": "pkg:pypi/feedparser@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dvc",
+      "version": "3.63.0",
+      "purl": "pkg:pypi/dvc@3.0.0",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mlflow",
+      "version": "2.21.2",
+      "purl": "pkg:pypi/mlflow@2.21.2",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.119.0",
+      "purl": "pkg:pypi/fastapi@0.100.0",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.37.0",
+      "purl": "pkg:pypi/uvicorn@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "grpcio",
+      "version": "1.75.1",
+      "purl": "pkg:pypi/grpcio@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "streamlit",
+      "version": "1.50.0",
+      "purl": "pkg:pypi/streamlit@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "8.4.2",
+      "purl": "pkg:pypi/pytest@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest-cov",
+      "version": "latest",
+      "purl": "pkg:pypi/pytest-cov@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ruff",
+      "version": "0.14.0",
+      "purl": "pkg:pypi/ruff@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "black",
+      "version": "25.9.0",
+      "purl": "pkg:pypi/black@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bandit",
+      "version": "1.8.6",
+      "purl": "pkg:pypi/bandit@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pip-audit",
+      "version": "latest",
+      "purl": "pkg:pypi/pip-audit@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "matplotlib",
+      "version": "3.9.4",
+      "purl": "pkg:pypi/matplotlib@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "seaborn",
+      "version": "0.13.2",
+      "purl": "pkg:pypi/seaborn@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "plotly",
+      "version": "6.3.1",
+      "purl": "pkg:pypi/plotly@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-dotenv",
+      "version": "latest",
+      "purl": "pkg:pypi/python-dotenv@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tqdm",
+      "version": "4.67.1",
+      "purl": "pkg:pypi/tqdm@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opacus",
+      "version": "1.5.4",
+      "purl": "pkg:pypi/opacus@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "torchmetrics",
+      "version": "1.8.2",
+      "purl": "pkg:pypi/torchmetrics@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fairlearn",
+      "version": "0.12.0",
+      "purl": "pkg:pypi/fairlearn@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nlpaug",
+      "version": "1.1.11",
+      "purl": "pkg:pypi/nlpaug@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opencv-python",
+      "version": "latest",
+      "purl": "pkg:pypi/opencv-python@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "faiss-cpu",
+      "version": "latest",
+      "purl": "pkg:pypi/faiss-cpu@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "chromadb",
+      "version": "1.1.1",
+      "purl": "pkg:pypi/chromadb@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "docker",
+      "version": "7.1.0",
+      "purl": "pkg:pypi/docker@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "kubernetes",
+      "version": "34.1.0",
+      "purl": "pkg:pypi/kubernetes@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-distro",
+      "version": "latest",
+      "purl": "pkg:pypi/opentelemetry-distro@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-instrumentation",
+      "version": "latest",
+      "purl": "pkg:pypi/opentelemetry-instrumentation@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-instrumentation-fastapi",
+      "version": "latest",
+      "purl": "pkg:pypi/opentelemetry-instrumentation-fastapi@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-instrumentation-requests",
+      "version": "latest",
+      "purl": "pkg:pypi/opentelemetry-instrumentation-requests@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "version": "latest",
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-exporter-prometheus",
+      "version": "latest",
+      "purl": "pkg:pypi/opentelemetry-exporter-prometheus@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "prometheus-client",
+      "version": "latest",
+      "purl": "pkg:pypi/prometheus-client@latest",
+      "properties": [
+        {
+          "name": "dependency_type",
+          "value": "direct"
+        }
+      ]
+    }
+  ]
+}

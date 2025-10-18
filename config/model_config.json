@@ -1,0 +1,30 @@
+{
+  "versions": {
+    "v1.0": {
+      "model_path": "models/baseline_model.pkl",
+      "weight": 70.0,
+      "enabled": true,
+      "slo_threshold": 0.95,
+      "latency_threshold_ms": 100.0,
+      "description": "Baseline CLIP model - production stable"
+    },
+    "v2.0": {
+      "model_path": "models/distilled_model.pkl",
+      "weight": 30.0,
+      "enabled": true,
+      "slo_threshold": 0.9,
+      "latency_threshold_ms": 50.0,
+      "description": "Distilled model - faster inference"
+    }
+  },
+  "traffic_strategy": "hash_based",
+  "canary_mode": false,
+  "default_version": "v1.0",
+  "global_slo": {
+    "max_error_rate": 0.05,
+    "latency_p99_threshold_ms": 200.0,
+    "auto_rollback_enabled": true,
+    "rollback_reduction_percent": 0.5,
+    "min_traffic_percent": 0.1
+  }
+}

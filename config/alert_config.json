@@ -1,0 +1,663 @@
+{
+  "rules": [
+    {
+      "name": "slo_violation",
+      "condition": "slo_violation",
+      "severity": "high",
+      "description": "Alert when Service Level Objectives (SLOs) are violated, indicating degraded service quality",
+      "enabled": true,
+      "cooldown_minutes": 10,
+      "channels": [
+        "email",
+        "slack"
+      ]
+    },
+    {
+      "name": "health_degraded",
+      "condition": "health_degraded",
+      "severity": "critical",
+      "description": "Critical alert when model health status changes to degraded or unhealthy",
+      "enabled": true,
+      "cooldown_minutes": 5,
+      "channels": [
+        "email",
+        "slack",
+        "webhook"
+      ]
+    },
+    {
+      "name": "traffic_optimization",
+      "condition": "traffic_optimization",
+      "severity": "medium",
+      "description": "Alert when traffic distribution is automatically optimized due to performance issues",
+      "enabled": true,
+      "cooldown_minutes": 30,
+      "channels": [
+        "email",
+        "slack"
+      ]
+    },
+    {
+      "name": "model_performance",
+      "condition": "model_performance",
+      "severity": "medium",
+      "description": "Alert when model performance metrics fall below acceptable thresholds",
+      "enabled": true,
+      "cooldown_minutes": 60,
+      "channels": [
+        "email"
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "id": "traffic_optimization_1760606103",
+      "rule_name": "traffic_optimization",
+      "severity": "medium",
+      "title": "Traffic Optimization Executed",
+      "message": "Traffic weights have been optimized based on performance metrics.\nChanges:\n\u2022 v1.0: 0.7 \u2192 0.5\n\u2022 v2.0: 0.3 \u2192 0.5\n",
+      "context": {
+        "changes": {
+          "v1.0": {
+            "old_weight": 0.7,
+            "new_weight": 0.5,
+            "change_percent": -28.571428571428566
+          },
+          "v2.0": {
+            "old_weight": 0.3,
+            "new_weight": 0.5,
+            "change_percent": 66.66666666666667
+          }
+        }
+      },
+      "timestamp": "2025-10-16 10:15:03.631081",
+      "condition": "traffic_optimization",
+      "resolved": true,
+      "resolved_at": "2025-10-16 10:15:43.437706"
+    },
+    {
+      "id": "traffic_optimization_1760606474",
+      "rule_name": "traffic_optimization",
+      "severity": "medium",
+      "title": "Traffic Optimization Executed",
+      "message": "Traffic weights have been optimized based on performance metrics.\nChanges:\n\u2022 v1.0: 0.7 \u2192 0.5\n\u2022 v2.0: 0.3 \u2192 0.5\n",
+      "context": {
+        "changes": {
+          "v1.0": {
+            "old_weight": 0.7,
+            "new_weight": 0.5,
+            "change_percent": -28.571428571428566
+          },
+          "v2.0": {
+            "old_weight": 0.3,
+            "new_weight": 0.5,
+            "change_percent": 66.66666666666667
+          }
+        }
+      },
+      "timestamp": "2025-10-16 10:21:14.298068",
+      "condition": "traffic_optimization",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "traffic_optimization_1760607394",
+      "rule_name": "traffic_optimization",
+      "severity": "medium",
+      "title": "Traffic Optimization Executed",
+      "message": "Traffic weights have been optimized based on performance metrics.\nChanges:\n\u2022 v1.0: 0.7 \u2192 0.5\n\u2022 v2.0: 0.3 \u2192 0.5\n",
+      "context": {
+        "changes": {
+          "v1.0": {
+            "old_weight": 0.7,
+            "new_weight": 0.5,
+            "change_percent": -28.571428571428566
+          },
+          "v2.0": {
+            "old_weight": 0.3,
+            "new_weight": 0.5,
+            "change_percent": 66.66666666666667
+          }
+        }
+      },
+      "timestamp": "2025-10-16 10:36:34.725871",
+      "condition": "traffic_optimization",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "traffic_optimization_1760607846",
+      "rule_name": "traffic_optimization",
+      "severity": "medium",
+      "title": "Traffic Optimization Executed",
+      "message": "Traffic weights have been optimized based on performance metrics.\nChanges:\n\u2022 v1.0: 0.7 \u2192 0.5\n\u2022 v2.0: 0.3 \u2192 0.5\n",
+      "context": {
+        "changes": {
+          "v1.0": {
+            "old_weight": 0.7,
+            "new_weight": 0.5,
+            "change_percent": -28.571428571428566
+          },
+          "v2.0": {
+            "old_weight": 0.3,
+            "new_weight": 0.5,
+            "change_percent": 66.66666666666667
+          }
+        }
+      },
+      "timestamp": "2025-10-16 10:44:06.542183",
+      "condition": "traffic_optimization",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "traffic_optimization_1760608022",
+      "rule_name": "traffic_optimization",
+      "severity": "medium",
+      "title": "Traffic Optimization Executed",
+      "message": "Traffic weights have been optimized based on performance metrics.\nChanges:\n\u2022 v1.0: 0.7 \u2192 0.5\n\u2022 v2.0: 0.3 \u2192 0.5\n",
+      "context": {
+        "changes": {
+          "v1.0": {
+            "old_weight": 0.7,
+            "new_weight": 0.5,
+            "change_percent": -28.571428571428566
+          },
+          "v2.0": {
+            "old_weight": 0.3,
+            "new_weight": 0.5,
+            "change_percent": 66.66666666666667
+          }
+        }
+      },
+      "timestamp": "2025-10-16 10:47:02.452389",
+      "condition": "traffic_optimization",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "traffic_optimization_1760608212",
+      "rule_name": "traffic_optimization",
+      "severity": "medium",
+      "title": "Traffic Optimization Executed",
+      "message": "Traffic weights have been optimized based on performance metrics.\nChanges:\n\u2022 v1.0: 0.7 \u2192 0.5\n\u2022 v2.0: 0.3 \u2192 0.5\n",
+      "context": {
+        "message": "Manual test: Traffic weights have been optimized based on performance metrics.\nChanges:\n v1.0: 0.7  0.5\n v2.0: 0.3  0.5",
+        "changes": {
+          "v1.0": {
+            "old_weight": 0.7,
+            "new_weight": 0.5
+          },
+          "v2.0": {
+            "old_weight": 0.3,
+            "new_weight": 0.5
+          }
+        }
+      },
+      "timestamp": "2025-10-16 10:50:12.373644",
+      "condition": "traffic_optimization",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760608284",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 2 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\u2022 v2.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0",
+          "v2.0"
+        ],
+        "message": "Multiple model versions are violating Service Level Objectives (SLOs)",
+        "details": "Accuracy below 95%, latency above 200ms"
+      },
+      "timestamp": "2025-10-16 10:51:24.661510",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "traffic_optimization_1760608456",
+      "rule_name": "traffic_optimization",
+      "severity": "medium",
+      "title": "Traffic Optimization Executed",
+      "message": "Traffic weights have been optimized based on performance metrics.\nChanges:\n\u2022 v1.0: 0.7 \u2192 0.5\n\u2022 v2.0: 0.3 \u2192 0.5\n",
+      "context": {
+        "changes": {
+          "v1.0": {
+            "old_weight": 0.7,
+            "new_weight": 0.5,
+            "change_percent": -28.571428571428566
+          },
+          "v2.0": {
+            "old_weight": 0.3,
+            "new_weight": 0.5,
+            "change_percent": 66.66666666666667
+          }
+        }
+      },
+      "timestamp": "2025-10-16 10:54:16.162268",
+      "condition": "traffic_optimization",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760608780",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 2 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\u2022 v2.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0",
+          "v2.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.650 < 0.800",
+            "Latency SLO violation: 0.250s > 0.100s",
+            "Error rate SLO violation: 0.300 > 0.050"
+          ],
+          "v2.0": [
+            "Accuracy SLO violation: 0.700 < 0.800",
+            "Latency SLO violation: 0.300s > 0.100s",
+            "Error rate SLO violation: 0.267 > 0.050"
+          ]
+        },
+        "message": "Critical: Both production models failing Service Level Objectives. Immediate attention required.",
+        "severity": "high",
+        "impact": "Degraded user experience, potential service disruption"
+      },
+      "timestamp": "2025-10-16 10:59:40.566444",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760627857",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 2 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\u2022 v2.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0",
+          "v2.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Error rate SLO violation: 0.060 > 0.050"
+          ],
+          "v2.0": [
+            "Accuracy SLO violation: 0.868 < 0.900",
+            "Latency SLO violation: 0.101s > 0.050s"
+          ]
+        }
+      },
+      "timestamp": "2025-10-16 16:17:37.088529",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "traffic_optimization_1760628472",
+      "rule_name": "traffic_optimization",
+      "severity": "medium",
+      "title": "Traffic Optimization Executed",
+      "message": "Traffic weights have been optimized based on performance metrics.\nChanges:\n\u2022 v1.0: 0.7 \u2192 0.5\n\u2022 v2.0: 0.3 \u2192 0.5\n",
+      "context": {
+        "changes": {
+          "v1.0": {
+            "old_weight": 0.7,
+            "new_weight": 0.4871753184713655,
+            "change_percent": -30.403525932662063
+          },
+          "v2.0": {
+            "old_weight": 0.3,
+            "new_weight": 0.5128246815286345,
+            "change_percent": 70.94156050954483
+          }
+        }
+      },
+      "timestamp": "2025-10-16 16:27:52.832800",
+      "condition": "traffic_optimization",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "health_degraded_1760628477",
+      "rule_name": "health_degraded",
+      "severity": "critical",
+      "title": "System Health Degraded",
+      "message": "System health has changed to: degraded\nActive versions: 2\nTotal versions: 2",
+      "context": {
+        "health_status": "degraded",
+        "active_versions": 2,
+        "total_versions": 2,
+        "previous_status": null
+      },
+      "timestamp": "2025-10-16 16:27:57.982157",
+      "condition": "health_degraded",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760628767",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 2 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\u2022 v2.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0",
+          "v2.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.709 < 0.950"
+          ],
+          "v2.0": [
+            "Accuracy SLO violation: 0.845 < 0.900",
+            "Latency SLO violation: 0.100s > 0.050s"
+          ]
+        }
+      },
+      "timestamp": "2025-10-16 16:32:47.308858",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760644767",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 2 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\u2022 v2.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0",
+          "v2.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.921 < 0.950",
+            "Latency SLO violation: 0.108s > 0.100s",
+            "Error rate SLO violation: 0.089 > 0.050"
+          ],
+          "v2.0": [
+            "Latency SLO violation: 0.086s > 0.050s"
+          ]
+        }
+      },
+      "timestamp": "2025-10-16 20:59:27.817346",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760645516",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 2 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\u2022 v2.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0",
+          "v2.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.858 < 0.950"
+          ],
+          "v2.0": [
+            "Latency SLO violation: 0.073s > 0.050s"
+          ]
+        }
+      },
+      "timestamp": "2025-10-16 21:11:56.339550",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760647043",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 2 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\u2022 v2.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0",
+          "v2.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.902 < 0.950"
+          ],
+          "v2.0": [
+            "Latency SLO violation: 0.077s > 0.050s"
+          ]
+        }
+      },
+      "timestamp": "2025-10-16 21:37:23.573706",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760647749",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 2 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\u2022 v2.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0",
+          "v2.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.934 < 0.950",
+            "Latency SLO violation: 0.115s > 0.100s"
+          ],
+          "v2.0": [
+            "Latency SLO violation: 0.052s > 0.050s",
+            "Error rate SLO violation: 0.086 > 0.050"
+          ]
+        }
+      },
+      "timestamp": "2025-10-16 21:49:09.539470",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760689442",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 2 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\u2022 v2.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0",
+          "v2.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.881 < 0.950",
+            "Latency SLO violation: 0.107s > 0.100s"
+          ],
+          "v2.0": [
+            "Latency SLO violation: 0.079s > 0.050s"
+          ]
+        }
+      },
+      "timestamp": "2025-10-17 09:24:02.706307",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760781915",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 1 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.000 < 0.950"
+          ]
+        }
+      },
+      "timestamp": "2025-10-18 11:05:15.331283",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760782908",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 1 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.000 < 0.950"
+          ]
+        }
+      },
+      "timestamp": "2025-10-18 11:21:48.165328",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760783916",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 1 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.000 < 0.950"
+          ]
+        }
+      },
+      "timestamp": "2025-10-18 11:38:36.168492",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760786154",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 1 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.000 < 0.950"
+          ]
+        }
+      },
+      "timestamp": "2025-10-18 12:15:54.031657",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760786764",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 1 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.000 < 0.950"
+          ]
+        }
+      },
+      "timestamp": "2025-10-18 12:26:04.174879",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760787370",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 2 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\u2022 v2.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0",
+          "v2.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.000 < 0.950"
+          ],
+          "v2.0": [
+            "Accuracy SLO violation: 0.048 < 0.900"
+          ]
+        }
+      },
+      "timestamp": "2025-10-18 12:36:10.491423",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    },
+    {
+      "id": "slo_violation_1760788341",
+      "rule_name": "slo_violation",
+      "severity": "high",
+      "title": "SLO Violation Alert: 2 version(s) failing SLOs",
+      "message": "The following versions are violating Service Level Objectives:\n\u2022 v1.0\n\u2022 v2.0\n\nTraffic redistribution may be required.",
+      "context": {
+        "violating_versions": [
+          "v1.0",
+          "v2.0"
+        ],
+        "violation_details": {
+          "v1.0": [
+            "Accuracy SLO violation: 0.129 < 0.950",
+            "Latency SLO violation: 1.067s > 0.100s"
+          ],
+          "v2.0": [
+            "Accuracy SLO violation: 0.422 < 0.900",
+            "Latency SLO violation: 1.071s > 0.050s"
+          ]
+        }
+      },
+      "timestamp": "2025-10-18 12:52:21.603074",
+      "condition": "slo_violation",
+      "resolved": false,
+      "resolved_at": null
+    }
+  ],
+  "last_alert_times": {
+    "slo_violation": "2025-10-18T12:52:21.603074"
+  }
+}

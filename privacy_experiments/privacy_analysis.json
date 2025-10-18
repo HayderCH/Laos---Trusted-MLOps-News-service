@@ -1,0 +1,26 @@
+[
+  {
+    "privacy_level": "High Privacy",
+    "epsilon": 22.360679774997898,
+    "accuracy": 8.8,
+    "accuracy_drop": 76.2
+  },
+  {
+    "privacy_level": "Medium Privacy",
+    "epsilon": 44.721359549995796,
+    "accuracy": 9.8,
+    "accuracy_drop": 75.2
+  },
+  {
+    "privacy_level": "Low Privacy",
+    "epsilon": 89.44271909999159,
+    "accuracy": 15.8,
+    "accuracy_drop": 69.2
+  },
+  {
+    "privacy_level": "No Privacy",
+    "epsilon": Infinity,
+    "accuracy": 85.0,
+    "accuracy_drop": 0
+  }
+]

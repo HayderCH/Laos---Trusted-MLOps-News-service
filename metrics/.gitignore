@@ -1,2 +1,6 @@
 /eval_metrics.json
 /train_metrics.json
+/dp_training_history.json
+/distillation_history.json
+/quantization_metrics.json
+/onnx_metrics.json

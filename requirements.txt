@@ -58,3 +58,12 @@ chromadb
 # Infra
 docker
 kubernetes
+
+# Observability
+opentelemetry-distro
+opentelemetry-instrumentation
+opentelemetry-instrumentation-fastapi
+opentelemetry-instrumentation-requests
+opentelemetry-exporter-otlp-proto-grpc
+opentelemetry-exporter-prometheus
+prometheus-client

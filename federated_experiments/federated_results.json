@@ -1,0 +1,158 @@
+{
+  "final_accuracy": 47.80701754385965,
+  "final_loss": 1.352242350578308,
+  "rounds": 5,
+  "total_clients": 5,
+  "round_history": [
+    {
+      "round": 1,
+      "selected_clients": [
+        0,
+        3,
+        4,
+        2
+      ],
+      "num_clients": 4,
+      "client_metrics": [
+        {
+          "loss": 0.290149062871933,
+          "accuracy": 100.0
+        },
+        {
+          "loss": 0.4816312789916992,
+          "accuracy": 99.45054945054945
+        },
+        {
+          "loss": 0.43055012822151184,
+          "accuracy": 100.0
+        },
+        {
+          "loss": 0.7215361595153809,
+          "accuracy": 82.41758241758242
+        }
+      ],
+      "global_accuracy": 47.478070175438596,
+      "global_loss": 1.240383267402649
+    },
+    {
+      "round": 2,
+      "selected_clients": [
+        3,
+        4,
+        2,
+        1
+      ],
+      "num_clients": 4,
+      "client_metrics": [
+        {
+          "loss": 0.23615136742591858,
+          "accuracy": 100.0
+        },
+        {
+          "loss": 0.19891519844532013,
+          "accuracy": 100.0
+        },
+        {
+          "loss": 0.6317107081413269,
+          "accuracy": 87.91208791208791
+        },
+        {
+          "loss": 0.6990523934364319,
+          "accuracy": 88.46153846153847
+        }
+      ],
+      "global_accuracy": 47.478070175438596,
+      "global_loss": 1.2055577039718628
+    },
+    {
+      "round": 3,
+      "selected_clients": [
+        3,
+        4,
+        0,
+        1
+      ],
+      "num_clients": 4,
+      "client_metrics": [
+        {
+          "loss": 0.14210155606269836,
+          "accuracy": 100.0
+        },
+        {
+          "loss": 0.11324944347143173,
+          "accuracy": 100.0
+        },
+        {
+          "loss": 0.528148889541626,
+          "accuracy": 99.45054945054945
+        },
+        {
+          "loss": 0.7042078971862793,
+          "accuracy": 93.95604395604396
+        }
+      ],
+      "global_accuracy": 47.58771929824562,
+      "global_loss": 1.1916344165802002
+    },
+    {
+      "round": 4,
+      "selected_clients": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "num_clients": 4,
+      "client_metrics": [
+        {
+          "loss": 0.5760590434074402,
+          "accuracy": 88.46153846153847
+        },
+        {
+          "loss": 0.09646487236022949,
+          "accuracy": 100.0
+        },
+        {
+          "loss": 0.7365655303001404,
+          "accuracy": 89.56043956043956
+        },
+        {
+          "loss": 0.07102948427200317,
+          "accuracy": 100.0
+        }
+      ],
+      "global_accuracy": 47.58771929824562,
+      "global_loss": 1.2644253969192505
+    },
+    {
+      "round": 5,
+      "selected_clients": [
+        1,
+        3,
+        4,
+        2
+      ],
+      "num_clients": 4,
+      "client_metrics": [
+        {
+          "loss": 0.7514998912811279,
+          "accuracy": 84.61538461538461
+        },
+        {
+          "loss": 0.06927905231714249,
+          "accuracy": 100.0
+        },
+        {
+          "loss": 0.04820385202765465,
+          "accuracy": 100.0
+        },
+        {
+          "loss": 0.5238990783691406,
+          "accuracy": 89.01098901098901
+        }
+      ],
+      "global_accuracy": 47.80701754385965,
+      "global_loss": 1.352242350578308
+    }
+  ]
+}

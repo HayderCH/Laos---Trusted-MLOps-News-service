@@ -10,11 +10,11 @@ import joblib
 from transformers import CLIPProcessor, CLIPModel
 
 # Add project root to path
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.append(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 from src.active_learning.uncertainty_sampling import (
     select_uncertain_samples,
-    simulate_unlabeled_data
+    simulate_unlabeled_data,
 )
 
 
@@ -49,7 +49,7 @@ def main():
     results = {
         "selected_samples": uncertain_texts,
         "uncertainties": uncertainties,
-        "total_unlabeled": len(unlabeled_texts)
+        "total_unlabeled": len(unlabeled_texts),
     }
 
     os.makedirs("active_learning_results", exist_ok=True)

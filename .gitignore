@@ -53,10 +53,37 @@ logs/
 models/
 artifacts/
 mlruns/
+*.pkl
+*.joblib
+*.h5
+*.pb
+*.onnx
+*.tflite
+*.bin
+*.safetensors
+
+# Large datasets
+*.zip
+*.tar.gz
+*.tar.bz2
+*.7z
+*.rar
+data/large/
+datasets/
+
+# Cache files
+.cache/
+*.cache
+transformers_cache/
+huggingface_cache/
+
+# Docker volumes
+docker-volumes/
 
 # Temp
 tmp/
 temp/
+*.tmp
 
 # Secrets
 .env.local

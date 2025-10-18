@@ -1,182 +1,408 @@
-```notes
-This file gives the minimal commands and required files to get the Minimum Viable Deliverable (MVD) running locally.
-It assumes you have git, Docker, docker-compose, Python 3.11 and dvc installed.
-```
+# Quickstart — Trusted News Service
 
-# Quickstart — TrustedNews MLOps ++ (MVD)
+**Goal**: Set up and run the Trusted News Service with real-time monitoring, A/B testing, and governance compliance.
 
-Goal: run a reproducible baseline training on a small sample dataset, serve a model with FastAPI via docker‑compose, and view MLflow experiments locally.
+**Time Estimate**: 5-10 minutes
 
-Prerequisites
-- git
-- Docker & docker-compose (or Docker Desktop)
-- Python 3.11
-- dvc (>=2.x)
-- pip (or use poetry/venv)
+**Prerequisites**
 
-Local ports used
-- MLflow UI : 5000
-- FastAPI : 8000
-- Streamlit UI : 8501
-- Prometheus : 9090 (optional)
-- Grafana : 3000 (optional)
+- Python 3.11+
+- Git
+- Docker (recommended) or virtual environment
+- 4GB RAM minimum
 
-Required minimal repository files (create these before first run)
-- README.md (short project summary)
-- roadmap.md (this file + roadmap.md already provided)
-- docker-compose.yml (or infra/docker‑compose.yml)
-- src/ (see repo structure in roadmap.md)
-- dvc.yaml (DVC pipeline stub)
-- params.yaml (hyperparams / thresholds)
-- sample_data/ (small reproducible dataset tracked by DVC)
-- scripts/quickstart.sh (helper script below)
-- infra/mlflow/docker-compose service or a script to start local MLflow server
+**Local ports used**
 
-Minimum example docker-compose (simplified)
-- Service: mlflow (local file store), model-server (FastAPI), redis (queue), annotation-ui (Streamlit).
-- You can also run mlflow locally via `mlflow ui --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlruns`
+- FastAPI Backend: 8000
+- Streamlit Dashboard: 8502
+- API Documentation: 8000/docs
 
-Quickstart commands (copy & run)
-1) Clone repo and create branch
+## Quickstart Commands
+
+### Option A: Docker (Recommended - 2 minutes)
+
 ```bash
-git clone <your-repo-url> trustednews
-cd trustednews
-git checkout -b feature/mvd-quickstart
-```
+# 1. Clone repository
+git clone <your-repo-url> trusted-news-service
+cd trusted-news-service
 
-2) Create & activate venv, install minimal deps (optional if using Docker)
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+# 2. Start all services
+docker-compose up -d
 
-3) Initialize DVC and fetch sample data
-```bash
-# in repo root
-dvc init --no-scm  # if repo already under git, omit --no-scm
-# configure remote (local for MVD)
-dvc remote add -d local-storage ./dvc-storage
-# add sample data (already placed in sample_data/)
-dvc add sample_data/train.jsonl sample_data/val.jsonl sample_data/images/
-git add sample_data/*.dvc .gitignore
-git commit -m "Add sample dataset pointers (DVC)"
-```
-
-4) Start MLflow UI (option A: docker; option B: local)
-Option A — Docker:
-```bash
-docker-compose up -d mlflow
-# open http://localhost:5000
-```
-Option B — Local:
-```bash
-pip install mlflow
-mlflow ui --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlruns --host 0.0.0.0 --port 5000 &
-```
-
-5) Run baseline training (reproducible via dvc pipeline)
-- If dvc.yaml is provided with stage `train`, run:
-```bash
-dvc repro --single-item train
-# or
-python -m src.models.train --config params.yaml
-```
-- Check MLflow UI for logged run and metrics.
-
-6) Serve model locally with docker‑compose (FastAPI)
-```bash
-docker-compose up -d model-server
-# model server at http://localhost:8000
+# 3. Verify services are running
 curl http://localhost:8000/health
+curl http://localhost:8502/health
+
+# 4. Access applications
+# Dashboard: http://localhost:8502
+# API: http://localhost:8000
+# Docs: http://localhost:8000/docs
 ```
 
-7) Start annotation UI (Streamlit) — local example
+### Option B: Local Development Setup
+
+#### 1. Environment Setup
+
 ```bash
-docker-compose up -d annotation-ui
-# or
-streamlit run src/ui/annotation_app.py --server.port 8501
+# Clone repository
+git clone <your-repo-url> trusted-news-service
+cd trusted-news-service
+
+# Create virtual environment
+python -m venv .venv
+
+# Activate environment
+# Windows:
+.\.venv\Scripts\activate
+# Linux/Mac:
+source .venv/bin/activate
 ```
 
-8) Trigger a full cycle: annotate → commit DVC new data → retrain
-- Annotate 20 low‑confidence items in UI
-- The UI writes new labels to `sample_data/annotations/`
-- Add & push to DVC:
-```bash
-dvc add sample_data/annotations/annotated_batch_1.jsonl
-git add sample_data/annotations/*.dvc
-git commit -m "Add annotated batch 1"
-dvc push
-```
-- Retrain:
-```bash
-dvc repro train
-# or run orchestration script
-scripts/retrain_with_new_data.sh
-```
-- Observe new MLflow run and compare metrics.
+#### 2. Install Dependencies
 
-9) Run basic CI smoke locally (simulate GitHub Actions)
 ```bash
-# run lint, tests and model smoke checks
-ruff src tests
-pytest -q
-python -m src.tests.model_smoke_test --model-path ./models/latest
+# Install Python packages
+pip install -r requirements.txt
+
+# Optional: Install development tools
+pip install ruff black pytest pre-commit
 ```
 
-Essential config files you should create now
-- params.yaml — hyperparams and thresholds
+#### 3. Start Services
+
+**Automated (Recommended):**
+
+```bash
+# Windows
+.\run_services.bat
+
+# Linux/Mac
+./run_services.sh
+```
+
+**Manual:**
+
+```bash
+# Terminal 1: FastAPI backend
+uvicorn src.serving.app:app --host 0.0.0.0 --port 8000 --reload
+
+# Terminal 2: Streamlit dashboard
+streamlit run streamlit_app.py --server.port 8502 --server.address 0.0.0.0
+```
+
+## Verification & Testing
+
+### 1. Health Checks
+
+```bash
+# API health
+curl http://localhost:8000/health
+
+# Dashboard health
+curl http://localhost:8502/health
+
+# Expected response: {"status": "healthy"}
+```
+
+### 2. Dashboard Testing
+
+1. Open http://localhost:8502
+2. Verify **Metrics** tab shows charts
+3. Check **A/B Testing** tab loads
+
+### 3. API Testing
+
+```bash
+# Get system info
+curl http://localhost:8000/info
+
+# List experiments
+curl http://localhost:8000/experiments
+
+# Get traffic stats
+curl http://localhost:8000/traffic-stats
+```
+
+### 4. Create Test Experiment
+
+```bash
+# Create A/B test experiment
+curl -X POST http://localhost:8000/experiments \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Quickstart Test",
+    "description": "Testing A/B functionality",
+    "traffic_split": {"control": 0.5, "treatment": 0.5},
+    "primary_metric": "accuracy",
+    "status": "active"
+  }'
+```
+
+## Governance & Compliance Setup
+
+### Generate Governance Artifacts
+
+```bash
+# Generate all governance artifacts
+python scripts/generate_governance_artifacts.py
+
+# This creates:
+# - docs/datacard.json (dataset documentation)
+# - docs/modelcard.json (model documentation)
+# - docs/sbom.json (software bill of materials)
+# - docs/governance_report.md (compliance summary)
+```
+
+### Security Verification
+
+```bash
+# Run security scan
+pip install pip-audit safety
+pip-audit --format json
+safety check
+
+# Check for secrets
+pip install detect-secrets
+detect-secrets scan --all-files
+```
+
+## Advanced Configuration
+
+### Environment Variables
+
+Create a `.env` file for custom configuration:
+
+```env
+# API Configuration
+API_HOST=0.0.0.0
+API_PORT=8000
+WORKERS=4
+
+# Security
+API_KEY=your-secure-api-key-here
+SECRET_KEY=your-secret-key-here
+
+# Database (optional)
+DATABASE_URL=sqlite:///./trusted_news.db
+
+# Monitoring
+PROMETHEUS_ENABLED=true
+METRICS_PORT=9090
+```
+
+### Docker Customization
+
+Edit `docker-compose.yml` for custom deployment:
+
 ```yaml
-train:
-  lr: 2e-5
-  epochs: 3
-model_gate:
-  min_macro_f1: 0.68
-  max_ece: 0.10
+version: "3.8"
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.fastapi
+    ports:
+      - "8000:8000"
+    environment:
+      - API_PORT=8000
+    volumes:
+      - ./models:/app/models:ro
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    ports:
+      - "8502:8502"
+    depends_on:
+      - api
 ```
-- dvc.yaml — minimal pipeline
-```yaml
-stages:
-  prepare:
-    cmd: python -m src.data.prepare --input sample_data --output data/processed
-    deps: ['sample_data/train.jsonl', 'sample_data/val.jsonl']
-    outs: ['data/processed']
-  train:
-    cmd: python -m src.models.train --data data/processed --out models/latest
-    deps: ['src/models/train.py', 'data/processed']
-    outs: ['models/latest']
+
+## Troubleshooting
+
+### Common Issues
+
+**Port conflicts:**
+
+```bash
+# Find process using port
+netstat -ano | findstr :8000  # Windows
+lsof -i :8000                # Linux/Mac
+
+# Kill process (replace PID)
+taskkill /PID <PID> /F       # Windows
+kill -9 <PID>                # Linux/Mac
 ```
-- docker-compose.yml — services: mlflow, model-server, redis (queue), annotation-ui (Streamlit).
-(Provide minimal example in repo; keep services optional for reviewers.)
 
-PR checklist (copy into .github/pull_request_template.md)
-- [ ] Code builds and unit tests pass locally.
-- [ ] DVC checked: data added/updated via `dvc add` and `.dvc` files committed.
-- [ ] MLflow run reproduces locally for the candidate model.
-- [ ] Model gates: evaluation metrics meet thresholds in `params.yaml`.
-- [ ] Documentation updated (README, DataCard/ModelCard stub).
-- [ ] Security scan (bandit/pip-audit) run and no critical issues.
+**Memory issues:**
 
-Helpful commands & tips
-- Reproducible runs: always run via `dvc repro` so stages execute reproducibly and DVC caches artifacts.
-- MLflow: use `mlflow ui` to inspect runs; use MLflow model registry in production to stage/promote models.
-- Environment capture: run `pip freeze > requirements.txt` and create SBOM if needed.
-- Seeds & determinism: set RANDOM_SEED in params.yaml and log it in MLflow runs.
+```bash
+# Check available memory
+docker system df
+docker stats
 
-Where to put results (conventions)
-- MLflow experiments: `trustednews/baseline`, `trustednews/privacy`, `trustednews/compression`.
-- DVC branches: use `dvc exp` for experiments or `experiment/*` Git branches.
-- Model artifacts: `models/{version}/` and register to MLflow registry with signed artifacts.
+# Increase Docker memory limit in Docker Desktop settings
+```
 
-Next actions (recommended immediate tasks)
-1. Create the repo skeleton and commit README.md, roadmap.md and quickstart.md.
-2. Add sample dataset and `dvc add` pointers.
-3. Implement minimal training script `src/models/train.py` that loads sample data and logs a simple TF/F1 metric to MLflow.
-4. Provide docker‑compose with mlflow + model-server minimal services.
-5. Run through quickstart steps and record the demo video.
+**Import errors:**
 
-If you want, I can now:
-- generate the minimal docker‑compose.yml and dvc.yaml text to paste into your repo, or
-- create skeleton code files (`src/models/train.py`, `src/serving/app.py`, `src/ui/annotation_app.py`) and a GitHub Actions workflow for the model gate.
+```bash
+# Reinstall dependencies
+pip install -r requirements.txt --force-reinstall
 
-Which of those should I produce next?  
+# Check Python version
+python --version  # Should be 3.11+
+```
+
+**Model loading errors:**
+
+```bash
+# Check model files exist
+ls -la models/
+
+# Verify model file integrity
+python -c "import torch; print('PyTorch working')"
+```
+
+### Logs & Debugging
+
+```bash
+# Docker logs
+docker-compose logs -f api
+docker-compose logs -f ui
+
+# Application logs (when running locally)
+# FastAPI logs appear in terminal
+# Streamlit logs appear in terminal
+
+# Test API endpoints manually
+curl -v http://localhost:8000/health
+```
+
+## Development Workflow
+
+### Code Quality
+
+```bash
+# Lint code
+ruff check src/
+
+# Format code
+black src/
+
+# Run tests
+pytest
+
+# Generate coverage report
+pytest --cov=src --cov-report=html
+```
+
+### Making Changes
+
+1. **Backend**: Edit `src/serving/` files
+2. **Frontend**: Edit `streamlit_app.py`
+3. **Models**: Update `models/` directory
+4. **Config**: Modify `config/` files
+
+### Testing Changes
+
+```bash
+# Run specific tests
+pytest tests/test_api.py
+
+# Run with coverage
+pytest --cov=src --cov-report=term-missing
+
+# Integration tests
+pytest tests/integration/
+```
+
+## Production Deployment
+
+### Azure Container Apps
+
+```bash
+# Install Azure CLI and AZD
+# Follow: https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd
+
+# Deploy
+azd up
+
+# Monitor
+azd monitor
+```
+
+### Kubernetes
+
+```bash
+# Apply manifests
+kubectl apply -f infra/kubernetes/
+
+# Check status
+kubectl get pods
+kubectl get services
+```
+
+## Architecture Overview
+
+```
+┌─────────────────┐    HTTP     ┌─────────────────┐
+│  Streamlit UI   │◄──────────►│   FastAPI API    │
+│  (Port 8502)    │             │   (Port 8000)   │
+└─────────────────┘             └─────────────────┘
+       │                              │
+       │                              ▼
+       │                    ┌─────────────────┐
+       │                    │ A/B Testing     │
+       │                    │ Controller      │
+       │                    └─────────────────┘
+       │                              │
+       │                              ▼
+       │                    ┌─────────────────┐
+       │                    │ Traffic         │
+       │                    │ Controller      │
+       │                    └─────────────────┘
+       ▼
+┌─────────────────┐
+│ Monitoring &    │
+│ Observability   │
+│ (Prometheus/    │
+│  Grafana)       │
+└─────────────────┘
+```
+
+## Next Steps
+
+✅ **Basic setup complete!** Now explore:
+
+1. **Dashboard Features**
+
+   - Real-time metrics visualization
+   - A/B experiment management
+   - Alert monitoring
+
+2. **API Capabilities**
+
+   - Model prediction endpoints
+   - Experiment lifecycle management
+   - Traffic control APIs
+
+3. **Governance**
+
+   - Review generated artifacts in `docs/`
+   - Understand compliance requirements
+   - Set up monitoring alerts
+
+4. **Advanced Features**
+   - Custom model deployment
+   - Experiment statistical analysis
+   - Production scaling
+
+## Support
+
+- 📖 **Documentation**: Check `docs/` directory
+- 🐛 **Issues**: Create GitHub issues
+- 💬 **Discussions**: Use GitHub discussions
+- 📧 **Security**: Report via security advisories
+
+**Happy deploying! 🚀**

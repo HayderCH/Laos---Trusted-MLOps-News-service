@@ -1,0 +1,84 @@
+{
+  "name": "Trusted News Classification Dataset",
+  "description": "A curated dataset for news article classification with trust and bias analysis",
+  "url": "",
+  "version": "1.0.0",
+  "date": "2025-10-17",
+  "licence": "MIT",
+  "creators": [
+    "Trusted News Service Team"
+  ],
+  "contact": "trusted-news-service@example.com",
+  "ethics": {
+    "risks": [
+      "Potential for biased classification affecting news credibility assessment",
+      "Privacy concerns with news source attribution",
+      "Misuse for automated censorship or content filtering"
+    ],
+    "recommendations": [
+      "Regular bias audits and dataset updates",
+      "Transparent model decision explanations",
+      "Human oversight for high-stakes decisions"
+    ]
+  },
+  "dataset": {
+    "type": "tabular",
+    "format": "parquet/csv",
+    "size": {},
+    "features": [],
+    "instances": 0,
+    "splits": []
+  },
+  "model": {
+    "intended_use": "News article credibility classification",
+    "limitations": [
+      "May not generalize to non-English content",
+      "Performance may degrade on highly specialized topics",
+      "Cannot detect sarcasm or nuanced misinformation"
+    ],
+    "tradeoffs": [
+      "Higher precision may reduce recall on edge cases",
+      "Model size vs inference speed tradeoffs",
+      "Privacy-preserving techniques may impact accuracy"
+    ]
+  },
+  "metrics": {
+    "primary": [
+      "macro_f1",
+      "precision",
+      "recall"
+    ],
+    "fairness": [
+      "demographic_parity",
+      "equal_opportunity"
+    ],
+    "robustness": [
+      "adversarial_accuracy",
+      "distribution_shift_resistance"
+    ]
+  },
+  "considerations": {
+    "data_collection": {
+      "process": "Aggregated from multiple news sources with credibility ratings",
+      "labeling": "Expert annotation with inter-rater agreement validation",
+      "sampling": "Stratified sampling to ensure topic and source diversity"
+    },
+    "data_preprocessing": {
+      "cleaning": "Removed duplicates, standardized text encoding",
+      "normalization": "Lowercasing, punctuation removal, stopword filtering",
+      "augmentation": "None applied to maintain authenticity"
+    },
+    "bias_analysis": {
+      "potential_biases": [
+        "Source representation bias",
+        "Topic coverage bias",
+        "Temporal bias in news patterns"
+      ],
+      "mitigation": [
+        "Balanced source representation",
+        "Regular bias audits",
+        "Adversarial training techniques"
+      ]
+    }
+  }
+}

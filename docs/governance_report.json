@@ -1,0 +1,40 @@
+{
+  "title": "Trusted News Service - Governance Report",
+  "generated_at": "2025-10-17T20:14:16.201694",
+  "version": "1.0.0",
+  "artifacts": {
+    "datacard": {
+      "path": "C:\\Users\\GIGABYTE\\projects\\Trusted-News-Service\\docs\\datacard.json",
+      "status": "generated",
+      "description": "Dataset documentation following DataCards standard"
+    },
+    "modelcard": {
+      "path": "C:\\Users\\GIGABYTE\\projects\\Trusted-News-Service\\docs\\modelcard.json",
+      "status": "generated",
+      "description": "Model documentation following Google's Model Card standard"
+    },
+    "sbom": {
+      "path": "C:\\Users\\GIGABYTE\\projects\\Trusted-News-Service\\docs\\sbom.json",
+      "status": "generated",
+      "description": "Software Bill of Materials in CycloneDX format"
+    }
+  },
+  "compliance_status": {
+    "overall_status": "compliant",
+    "requirements_met": [
+      "datacard",
+      "modelcard",
+      "sbom"
+    ],
+    "requirements_missing": [],
+    "risk_assessment": "low"
+  },
+  "recommendations": [
+    "Regular security audits and dependency updates",
+    "Monitor model performance degradation in production",
+    "Implement automated fairness and bias checks",
+    "Establish incident response procedures for model failures",
+    "Document data collection and labeling processes",
+    "Create model retraining and update procedures"
+  ]
+}

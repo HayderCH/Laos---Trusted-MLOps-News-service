@@ -41,3 +41,60 @@ stages:
       - models/baseline_model.pkl
     outs:
       - active_learning_results/uncertain_samples.json
+
+  dp_training:
+    cmd: python src/privacy/run_dp_training.py
+    deps:
+      - src/privacy/run_dp_training.py
+      - src/privacy/dp_training.py
+      - models/baseline_model.pkl
+      - data/processed/cleaned_data.json
+    outs:
+      - models/dp_model.pkl
+    metrics:
+      - metrics/dp_training_history.json
+
+  distillation:
+    cmd: python src/compression/run_distillation.py
+    deps:
+      - src/compression/run_distillation.py
+      - src/compression/distillation.py
+      - models/baseline_model.pkl
+      - data/processed/cleaned_data.json
+    outs:
+      - models/distilled_model.pkl
+    metrics:
+      - metrics/distillation_history.json
+
+  quantization:
+    cmd: python src/compression/run_quantization.py
+    deps:
+      - src/compression/run_quantization.py
+      - src/compression/quantization.py
+      - models/distilled_model.pkl
+    outs:
+      - models/quantized_model.pkl
+    metrics:
+      - metrics/quantization_metrics.json
+
+  onnx_export:
+    cmd: python src/compression/run_onnx_export.py
+    deps:
+      - src/compression/run_onnx_export.py
+      - src/compression/onnx_export.py
+      - models/distilled_model.pkl
+    outs:
+      - models/model.onnx
+    metrics:
+      - metrics/onnx_metrics.json
+
+  serving_test:
+    cmd: python test_serving.py
+    deps:
+      - test_serving.py
+      - src/serving/model_manager.py
+      - src/serving/app.py
+      - models/distilled_model.pkl
+      - models/model.onnx
+    metrics:
+      - metrics/serving_test_results.json
